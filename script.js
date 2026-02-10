@@ -1,0 +1,57 @@
+// Handle button clicks
+function selectOption(option) {
+    if (option === 'yes') {
+        flashRainbowColors(function () {
+            document.getElementById('question').style.display = 'none';
+            displayCatHeart();
+        });
+    }
+
+    if (option === 'no') {
+        document.getElementById('no-button').innerText = 'No, ain’t an option!';
+
+        var yesButton = document.getElementById('yes-button');
+        var currentFontSize = window.getComputedStyle(yesButton).fontSize;
+        var newSize = parseFloat(currentFontSize) * 2;
+        yesButton.style.fontSize = newSize + 'px';
+    }
+}
+
+// Rainbow flash effect
+function flashRainbowColors(callback) {
+    var colors = ['#ff0000', '#ff7f00', '#ffff00', '#00ff00', '#0000ff', '#4b0082', '#9400d3'];
+    var i = 0;
+
+    var interval = setInterval(function () {
+        document.body.style.backgroundColor = colors[i];
+        i = (i + 1) % colors.length;
+    }, 200);
+
+    setTimeout(function () {
+        clearInterval(interval);
+        document.body.style.backgroundColor = '#FADADD';
+        callback();
+    }, 2000);
+}
+
+// Show cat-heart and final message
+function displayCatHeart() {
+    var imageContainer = document.getElementById('image-container');
+    imageContainer.innerHTML = '';
+
+    var catHeartImage = new Image();
+    catHeartImage.src = 'cat-heart.gif';
+    catHeartImage.alt = 'Cat Heart';
+
+    catHeartImage.onload = function () {
+        imageContainer.appendChild(catHeartImage);
+        document.getElementById('options').style.display = 'none';
+
+        var message = document.getElementById('final-message');
+        message.style.display = 'block';
+
+        setTimeout(function () {
+            message.style.opacity = '1';
+        }, 100);
+    };
+}
