@@ -8,7 +8,7 @@ function selectOption(option) {
     }
 
     if (option === 'no') {
-        document.getElementById('no-button').innerText = 'No, ain’t an option!';
+        document.getElementById('no-button').innerText = 'No, is NOT an option!';
 
         var yesButton = document.getElementById('yes-button');
         var currentFontSize = window.getComputedStyle(yesButton).fontSize;
@@ -55,3 +55,21 @@ function displayCatHeart() {
         }, 100);
     };
 }
+
+// Display first cat GIF on page load
+function displayCat() {
+    var imageContainer = document.getElementById('image-container');
+    imageContainer.innerHTML = '';
+
+    var catImage = new Image();
+    catImage.src = 'cat.gif';
+    catImage.alt = 'Cat';
+
+    catImage.onload = function () {
+        imageContainer.appendChild(catImage);
+    };
+}
+// Run when page loads
+window.onload = function () {
+    displayCat();
+};
